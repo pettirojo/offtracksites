@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Off Track | Mancunian – Manchester City Legacy</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- AOS Scroll Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #0a1424;
+            color: #e0e0e0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a1424;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #6CB5DD;
+            border-radius: 10px;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* navigation - minimal, only brand & tickets */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 20, 35, 0.92);
+            backdrop-filter: blur(14px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(108, 181, 221, 0.2);
+            padding: 18px 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .logo:hover {
+            color: #6CB5DD;
+        }
+        .logo span {
+            color: #6CB5DD;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            border: 1.5px solid #6CB5DD;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #6CB5DD;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline-light:hover {
+            background: #6CB5DD;
+            color: #0a192f;
+            transform: scale(1.02);
+        }
+
+        /* Hero - dynamic gradient shift */
+        .hero-city {
+            padding: 100px 0 80px;
+            background: linear-gradient(135deg, #0a1424 0%, #142c44 50%, #0a1a2f 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-city::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(108,181,221,0.08) 0%, transparent 70%);
+            animation: slowShift 14s infinite alternate;
+        }
+        @keyframes slowShift {
+            0% { transform: translate(-10%, -10%); opacity: 0.4; }
+            100% { transform: translate(10%, 10%); opacity: 1; }
+        }
+
+        .hero-city h1 {
+            font-size: clamp(3.5rem, 12vw, 6.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            animation: glitch 1.5s infinite;
+        }
+        @keyframes glitch {
+            0%, 100% { text-shadow: 2px 0 #6CB5DD, -2px 0 #ff4d4d; }
+            33% { text-shadow: -2px 0 #6CB5DD, 2px 0 #ff4d4d; }
+            66% { text-shadow: 1px 0 #6CB5DD, -1px 0 #ff4d4d; }
+        }
+        .hero-slogan {
+            font-size: 1.3rem;
+            color: #6CB5DD;
+            letter-spacing: 3px;
+            font-weight: 500;
+            text-transform: uppercase;
+            background: rgba(0,0,0,0.3);
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+        }
+        .hero-sub {
+            font-size: 0.85rem;
+            color: #aac8e0;
+            border-top: 1px solid rgba(108, 181, 221, 0.4);
+            display: inline-block;
+            padding-top: 16px;
+            margin-top: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Full width banner */
+        .full-image-break {
+            width: 100%;
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .full-image-break img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 550px;
+            object-fit: cover;
+            transform: scale(1);
+            transition: transform 0.6s ease;
+        }
+        .full-image-break:hover img {
+            transform: scale(1.02);
+        }
+        .image-caption {
+            text-align: right;
+            font-size: 0.7rem;
+            color: #8aaec0;
+            margin-top: 10px;
+            padding: 0 32px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        /* Quote block - dynamic fade on scroll */
+        .quote-block {
+            text-align: center;
+            max-width: 800px;
+            margin: 70px auto;
+            font-size: 1.7rem;
+            font-weight: 400;
+            font-style: italic;
+            color: #f0f4fa;
+            line-height: 1.4;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        .quote-block::before,
+        .quote-block::after {
+            content: '“';
+            font-size: 3rem;
+            color: #6CB5DD;
+            opacity: 0.5;
+            position: absolute;
+        }
+        .quote-block::before {
+            left: -30px;
+            top: -15px;
+        }
+        .quote-block::after {
+            content: '”';
+            right: -30px;
+            bottom: -25px;
+        }
+
+        /* dynamic card grid for achievements */
+        .dynamic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin: 50px 0;
+        }
+        .dynamic-card {
+            background: rgba(15, 30, 50, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(108, 181, 221, 0.25);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            transform: translateY(0);
+        }
+        .dynamic-card:hover {
+            transform: translateY(-12px);
+            border-color: #6CB5DD;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.6);
+            background: rgba(20, 40, 65, 0.85);
+        }
+        .card-media {
+            overflow: hidden;
+        }
+        .card-media img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .dynamic-card:hover .card-media img {
+            transform: scale(1.06);
+        }
+        .card-content {
+            padding: 24px;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6CB5DD;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+        }
+        .card-desc {
+            font-size: 0.9rem;
+            color: #ccddee;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+        .fact-chip {
+            display: inline-block;
+            background: rgba(108, 181, 221, 0.2);
+            color: #6CB5DD;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        /* Legacy stats - counter animation */
+        .legacy-stats {
+            background: linear-gradient(145deg, #07121f, #0b1a2a);
+            padding: 70px 0;
+            margin: 70px 0;
+            border-radius: 48px;
+            border: 1px solid rgba(108, 181, 221, 0.2);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #6CB5DD;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: #bbd4f0;
+            text-transform: uppercase;
+            margin-top: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* interactive cta */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background: #0a1020;
+        }
+        .cta-box {
+            background: radial-gradient(circle at 30% 10%, #1f405e, #061020);
+            border-radius: 60px;
+            padding: 60px 30px;
+            border: 1px solid #6CB5DD40;
+            transition: all 0.4s;
+        }
+        .cta-box:hover {
+            border-color: #6CB5DD;
+            box-shadow: 0 0 35px rgba(108,181,221,0.2);
+        }
+        .btn-cta {
+            background: #6CB5DD;
+            color: #0a1424;
+            padding: 14px 40px;
+            border-radius: 60px;
+            font-weight: 800;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 28px;
+            transition: all 0.3s;
+        }
+        .btn-cta:hover {
+            background: #8fcff0;
+            transform: scale(1.03);
+            letter-spacing: 0.5px;
+        }
+
+        /* footer minimal */
+        .footer {
+            background: #040b14;
+            color: #7e95aa;
+            padding: 48px 0 32px;
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #6CB5DD;
+        }
+        .footer-links {
+            display: flex;
+            gap: 36px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: #8aaec0;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: #6CB5DD;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 0.7rem;
+            opacity: 0.6;
+            border-top: 1px solid #1f3345;
+            padding-top: 28px;
+        }
+
+        /* dynamic floating call to action */
+        .floating-action {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            background: #6CB5DD;
+            color: #0a1424;
+            width: 52px;
+            height: 52px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            z-index: 99;
+            backdrop-filter: blur(6px);
+            border: none;
+        }
+        .floating-action:hover {
+            transform: scale(1.1);
+            background: #fff;
+            color: #0a1424;
+        }
+        @media (max-width: 780px) {
+            .container { padding: 0 20px; }
+            .quote-block { font-size: 1.3rem; margin: 40px auto; }
+            .hero-city { padding: 60px 0; }
+            .dynamic-grid { gap: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <a href="#" class="logo">off<span>track</span> / mancunian</a>
+        <div class="nav-links">
+            <div class="btn-outline-light" id="ticketBtn">My Tickets</div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-city">
+    <div class="container">
+        <h1 data-aos="fade-up" data-aos-duration="1000">MANCHESTER CITY</h1>
+        <div data-aos="zoom-in" data-aos-delay="200" class="hero-slogan">fight till the end</div>
+        <div data-aos="fade-up" data-aos-delay="400" class="hero-sub">est. 1880 — the sky blue dynasty</div>
+    </div>
+</section>
+
+<!-- Banner Image -->
+<div class="full-image-break" data-aos="fade-up">
+    <img src="banner.jpg" alt="Manchester City - we believe in one another">
+    <div class="image-caption">etihad stadium • blue moon rising</div>
+</div>
+
+<!-- Signature Quote (dynamic) -->
+<div class="quote-block container" data-aos="flip-up">
+    “we see things they never will”
+</div>
+
+<!-- DYNAMIC ACHIEVEMENTS GRID - fully interactive, no static labels needed -->
+<div class="container" id="achievementsContainer" data-aos="fade-up">
+    <div class="dynamic-grid">
+        <!-- 01 CENTURIONS CARD (without explicit "Centurions" heading in UI but content implies it) -->
+        <div class="dynamic-card" data-aos="fade-right" data-aos-offset="200">
+            <div class="card-media">
+                <img src="centurions (4).jpg" alt="100 points milestone">
+            </div>
+            <div class="card-content">
+                <div class="card-title">100 points · 2017/18</div>
+                <div class="card-desc">First team in Premier League history to reach 100 points. 106 goals scored, +79 goal difference, 32 wins.</div>
+                <div class="fact-chip"><i class="fas fa-trophy"></i> most points in a single season</div>
+            </div>
+        </div>
+        <!-- second centurions highlight -->
+        <div class="dynamic-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-media">
+                <img src="centurions (5).jpg" alt="newspaper headline">
+            </div>
+            <div class="card-content">
+                <div class="card-title">“Top of the table” · relentless</div>
+                <div class="card-desc">Mirror front page celebrates Manchester City striking twice to sink United, turning heat on rivals.</div>
+                <div class="fact-chip"><i class="fas fa-newspaper"></i> historic title charge</div>
+            </div>
+        </div>
+        <!-- record stats from centurions 7 -->
+        <div class="dynamic-card" data-aos="fade-left" data-aos-delay="150">
+            <div class="card-media">
+                <img src="centurions (7).jpg" alt="statistical dominance">
+            </div>
+            <div class="card-content">
+                <div class="card-title">28,242 passes · total control</div>
+                <div class="card-desc">Most passes in a PL season, 19 consecutive away wins, and Pep Guardiola’s record 4 Manager of the Month awards.</div>
+                <div class="fact-chip"><i class="fas fa-chart-line"></i> unmatched efficiency</div>
+            </div>
+        </div>
+        <!-- TREBLE section elegant display -->
+        <div class="dynamic-card" data-aos="fade-right" data-aos-offset="200">
+            <div class="card-media">
+                <img src="treble.jpg" alt="Class of 23 Treble winners">
+            </div>
+            <div class="card-content">
+                <div class="card-title">TREBLE WINNERS · 2022/23</div>
+                <div class="card-desc">Premier League, FA Cup, Champions League. Ederson, De Bruyne, Haaland, Foden and the entire squad immortalized.</div>
+                <div class="fact-chip"><i class="fas fa-star"></i> only second english men’s treble</div>
+            </div>
+        </div>
+        <!-- Treble additional visual -->
+        <div class="dynamic-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="card-media">
+                <img src="treble (2).jpg" alt="Premier League trophy">
+            </div>
+            <div class="card-content">
+                <div class="card-title">three-peat · champions again</div>
+                <div class="card-desc">Back-to-back-to-back Premier League crowns, setting stage for historic four in a row.</div>
+                <div class="fact-chip"><i class="fas fa-futbol"></i> third consecutive title</div>
+            </div>
+        </div>
+        <!-- Four in a row imagery + legacy -->
+        <div class="dynamic-card" data-aos="fade-left" data-aos-delay="150">
+            <div class="card-media">
+                <img src="four in a row (5).jpg" alt="Four in a row Champions">
+            </div>
+            <div class="card-content">
+                <div class="card-title">FOUR IN A ROW · 2020–2024</div>
+                <div class="card-desc">Dominant four-peat: first men’s team in English football history to lift 4 consecutive top-flight titles.</div>
+                <div class="fact-chip"><i class="fas fa-crown"></i> unprecedented dynasty</div>
+            </div>
+        </div>
+        <!-- Bonus legacy from treble(4) / extra image -->
+        <div class="dynamic-card" data-aos="fade-up" data-aos-offset="150">
+            <div class="card-media">
+                <img src="treble(4).jpg" alt="celebration istanbul">
+            </div>
+            <div class="card-content">
+                <div class="card-title">Istanbul glory · UCL final</div>
+                <div class="card-desc">Rodri’s decisive strike seals the Champions League trophy, completing the historic treble.</div>
+                <div class="fact-chip"><i class="fas fa-globe"></i> european champions</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- dynamic interactive quote break again -->
+<div class="quote-block container" data-aos="zoom-in">
+    “fight till the end · we see things they never will”
+</div>
+
+<!-- Legacy stats with counting animation -->
+<div class="container" data-aos="fade-up">
+    <div class="legacy-stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number" id="stat1">0</div>
+                <div class="stat-label">Premier League Titles</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stat2">0</div>
+                <div class="stat-label">Points (Centurions)</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stat3">0</div>
+                <div class="stat-label">Champions League Wins</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="stat4">0</div>
+                <div class="stat-label">Consecutive Titles</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Dynamic + legacy noise -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-box" data-aos="flip-up">
+            <h2 style="color:white">blue moon · city till i die</h2>
+            <p style="color:#cce4f5">见证历史 · 我们与众不同 · the dynasty continues</p>
+            <button class="btn-cta" id="exploreDynamicBtn">Explore The Legacy →</button>
+            <div id="ctaMessage" style="margin-top: 24px; font-size: 0.85rem; opacity: 0.85;"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer minimal -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">off track / mancunian</div>
+            <div class="footer-links">
+                <a href="#">History</a>
+                <a href="#">Trophies</a>
+                <a href="#">Legacy</a>
+                <a href="#">Gallery</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 off track / mancunian — “we see things they never will” · fight till the end · blue moon rising</div>
+    </div>
+</nav>
+<div class="floating-action" id="floatingBtn">
+    <i class="fas fa-futbol" style="font-size: 1.3rem;"></i>
+</div>
+
+<!-- Scripts for dynamic counters / AOS / interactions -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    (function() {
+        AOS.init({ duration: 900, once: false, mirror: true, offset: 100 });
+
+        // animated counters when stats section appears
+        const statNumbers = [
+            { element: document.getElementById('stat1'), target: 8 },
+            { element: document.getElementById('stat2'), target: 100 },
+            { element: document.getElementById('stat3'), target: 1 },
+            { element: document.getElementById('stat4'), target: 4 }
+        ];
+        
+        let counted = false;
+        function startCounters() {
+            if (counted) return;
+            counted = true;
+            statNumbers.forEach(stat => {
+                if (!stat.element) return;
+                let current = 0;
+                const step = Math.ceil(stat.target / 45);
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= stat.target) {
+                        stat.element.innerText = stat.target;
+                        clearInterval(timer);
+                    } else {
+                        stat.element.innerText = current;
+                    }
+                }, 25);
+            });
+        }
+        
+        // Intersection Observer for stats
+        const statsSection = document.querySelector('.legacy-stats');
+        if (statsSection) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        startCounters();
+                        observer.unobserve(statsSection);
+                    }
+                });
+            }, { threshold: 0.4 });
+            observer.observe(statsSection);
+        }
+
+        // floating button and ticket simulation
+        const exploreBtn = document.getElementById('exploreDynamicBtn');
+        const ctaMessageDiv = document.getElementById('ctaMessage');
+        const ticketNavBtn = document.getElementById('ticketBtn');
+        const floatingEl = document.getElementById('floatingBtn');
+
+        function showMessage(msg) {
+            if (ctaMessageDiv) {
+                ctaMessageDiv.textContent = msg;
+                setTimeout(() => {
+                    if (ctaMessageDiv) ctaMessageDiv.textContent = '';
+                }, 2500);
+            } else {
+                alert(msg);
+            }
+        }
+
+        if (exploreBtn) {
+            exploreBtn.addEventListener('click', () => {
+                const gridSection = document.getElementById('achievementsContainer');
+                if (gridSection) {
+                    gridSection.scrollIntoView({ behavior: 'smooth' });
+                    showMessage('☾ 100 points · Treble · Four in a Row — the greatest dynasty ☽');
+                }
+            });
+        }
+
+        if (ticketNavBtn) {
+            ticketNavBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                showMessage('🎟️ Member tickets: “We see things they never will” — official MCFC legacy waiting list.');
+            });
+        }
+        if (floatingEl) {
+            floatingEl.addEventListener('click', () => {
+                const dynamicHero = document.querySelector('.hero-city');
+                if (dynamicHero) dynamicHero.scrollIntoView({ behavior: 'smooth' });
+                showMessage('Blue moon rising · fight till the end.');
+            });
+        }
+
+        // Additional glitch and interactive hover effect on all cards
+        const dynamicCards = document.querySelectorAll('.dynamic-card');
+        dynamicCards.forEach(card => {
+            card.addEventListener('mouseenter', function(e) {
+                this.style.transition = 'all 0.3s ease';
+            });
+        });
+        
+        // Smooth scroll for anchor links (any hidden ones)
+        const allLinks = document.querySelectorAll('a[href^="#"]');
+        allLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const hash = this.getAttribute('href');
+                if (hash && hash !== '#') {
+                    const target = document.querySelector(hash);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+
+        // dynamic year for footer
+        const copyright = document.querySelector('.copyright');
+        if (copyright) {
+            const yr = new Date().getFullYear();
+            copyright.innerHTML = copyright.innerHTML.replace('2026', yr);
+        }
+
+        // small dynamic effect on banner hover
+        console.log('MCFC Legacy: Fully dynamic grid, removed static menu labels, counters ready');
+    })();
+</script>
+</body>
+</html>

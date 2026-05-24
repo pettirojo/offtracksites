@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Off Track | Experiencia – Live Events & Moments</title>
+    <!-- Google Fonts + Font Awesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: #ffffff;
+            color: #111;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* navigation - refined, editorial style */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 18px 0;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #1a1a1a;
+            text-decoration: none;
+        }
+        .logo span {
+            color: #D54C2A;
+            font-weight: 800;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2a2a2a;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #D54C2A;
+        }
+
+        .btn-outline-light {
+            background: transparent;
+            border: 1.5px solid #D54C2A;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #D54C2A;
+            transition: all 0.2s;
+        }
+
+        .btn-outline-light:hover {
+            background: #D54C2A;
+            color: white;
+        }
+
+        /* Hero - Off Track style */
+        .hero-offtrack {
+            padding: 80px 0 60px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .hero-offtrack h1 {
+            font-size: clamp(4rem, 12vw, 7rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+            display: inline-block;
+            padding-top: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Full width image break (editorial style) */
+        .full-image-break {
+            width: 100%;
+            margin: 40px 0;
+            position: relative;
+        }
+        .full-image-break img {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 500px;
+            object-fit: cover;
+        }
+        .image-caption {
+            text-align: right;
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Quote block - signature element */
+        .quote-block {
+            text-align: center;
+            max-width: 700px;
+            margin: 64px auto;
+            font-size: 1.8rem;
+            font-weight: 350;
+            font-style: italic;
+            color: #1a1a1a;
+            line-height: 1.3;
+        }
+
+        /* Personal Projects / Events Grid - editorial hybrid */
+        .projects-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 48px 0 24px;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 40px 0;
+        }
+
+        .event-card {
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: transform 0.25s, box-shadow 0.25s;
+            border: 1px solid #eeeeee;
+        }
+
+        .event-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            border-color: #ddd;
+        }
+
+        .event-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .event-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #D54C2A;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .event-info {
+            padding: 24px;
+        }
+
+        .event-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: lowercase;
+        }
+
+        .event-meta {
+            font-size: 0.7rem;
+            color: #999;
+            text-transform: uppercase;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .event-detail {
+            display: flex;
+            gap: 16px;
+            margin: 10px 0;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        .event-detail i {
+            width: 20px;
+            color: #D54C2A;
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #D54C2A;
+            margin: 16px 0;
+        }
+
+        .project-quote {
+            font-size: 0.75rem;
+            color: #888;
+            font-style: italic;
+            margin-top: 12px;
+            border-left: 2px solid #e0e0e0;
+            padding-left: 12px;
+        }
+
+        .book-btn {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 12px 0;
+            width: 100%;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            margin-top: 16px;
+        }
+
+        .book-btn:hover {
+            background: #D54C2A;
+        }
+
+        /* Photo Gallery - refined grid */
+        .photo-gallery-section {
+            background: #fafafa;
+            padding: 60px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin: 40px 0 20px;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            background: white;
+            border: 1px solid #eee;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.03);
+        }
+
+        .gallery-caption {
+            padding: 14px 16px;
+            background: white;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #333;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .gallery-caption i {
+            color: #D54C2A;
+            margin-right: 6px;
+        }
+
+        /* CTA section */
+        .cta {
+            padding: 80px 0;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .cta-box {
+            background: #1a1a1a;
+            border-radius: 48px;
+            padding: 60px 40px;
+            color: white;
+        }
+
+        .cta-box h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .btn-cta {
+            background: #D54C2A;
+            color: white;
+            padding: 14px 38px;
+            border-radius: 60px;
+            font-weight: 600;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 24px;
+            transition: all 0.2s;
+        }
+
+        .btn-cta:hover {
+            background: #b03a1a;
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #111;
+            color: #aaa;
+            padding: 48px 0 32px;
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: #D54C2A;
+        }
+
+        .copyright {
+            text-align: center;
+            font-size: 0.75rem;
+            opacity: 0.6;
+            border-top: 1px solid #222;
+            padding-top: 32px;
+        }
+
+        @media (max-width: 780px) {
+            .container {
+                padding: 0 20px;
+            }
+            .quote-block {
+                font-size: 1.3rem;
+                margin: 40px auto;
+            }
+            .projects-title {
+                font-size: 1.6rem;
+            }
+            .hero-offtrack {
+                padding: 50px 0 30px;
+            }
+            .cta-box {
+                padding: 40px 24px;
+            }
+            .cta-box h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container nav-flex">
+        <a href="#" class="logo">off<span>track</span> / experiencia</a>
+        <div class="nav-links">
+            <a href="#projects">Projects</a>
+            <a href="#gallery">Moments</a>
+            <a href="#events">Events</a>
+            <a href="#" class="btn-outline-light">My Tickets</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero - Off Track editorial style -->
+<section class="hero-offtrack">
+    <div class="container">
+        <h1>OFF TRACK</h1>
+        <div class="hero-sub">live events • experiences • moments</div>
+    </div>
+</section>
+
+<!-- Full width image break -->
+<div class="container">
+    <div class="full-image-break">
+        <img src="https://picsum.photos/id/29/1600/500" alt="event atmosphere">
+        <div class="image-caption">since 2024 — capturing the energy</div>
+    </div>
+</div>
+
+<!-- Signature Quote -->
+<div class="quote-block container">
+    “It doesn’t matter where you start, it’s how you progress from there.”
+</div>
+
+<!-- Personal Projects / Featured Experiences -->
+<section id="projects">
+    <div class="container">
+        <div class="projects-title">Featured Experiences</div>
+        <div class="events-grid">
+            <!-- Project 1: Festival Experience -->
+            <div class="event-card">
+                <div class="event-img" style="background-image: linear-gradient(145deg, #FFD2B5, #FFB684), url('https://picsum.photos/id/29/400/250'); background-blend-mode: overlay;"></div>
+                <div class="event-info">
+                    <div class="event-title">neon nights</div>
+                    <div class="event-meta">Miami, 2026</div>
+                    <div class="event-detail"><i class="fas fa-calendar-alt"></i> June 15, 2026</div>
+                    <div class="event-detail"><i class="fas fa-map-marker-alt"></i> City Park Amphitheater</div>
+                    <div class="project-quote">It doesn’t matter where you start, it’s how you progress from there.</div>
+                    <button class="book-btn book-ticket" data-event="Neon Nights Festival">Book Tickets →</button>
+                </div>
+            </div>
+
+            <!-- Project 2: Art & Wine -->
+            <div class="event-card">
+                <div class="event-img" style="background-image: linear-gradient(145deg, #FFC8A0, #FFA560), url('https://picsum.photos/id/106/400/250'); background-blend-mode: overlay;"></div>
+                <div class="event-info">
+                    <div class="event-title">art & wine gala</div>
+                    <div class="event-meta">London, 2026</div>
+                    <div class="event-detail"><i class="fas fa-calendar-alt"></i> July 2, 2026</div>
+                    <div class="event-detail"><i class="fas fa-map-marker-alt"></i> Grand Gallery Downtown</div>
+                    <div class="project-quote">It doesn’t matter where you start, it’s how you progress from there.</div>
+                    <button class="book-btn book-ticket" data-event="Art & Wine Gala">Book Tickets →</button>
+                </div>
+            </div>
+
+            <!-- Project 3: Tech Summit -->
+            <div class="event-card">
+                <div class="event-img" style="background-image: linear-gradient(145deg, #FFBD8A, #FF9A4A), url('https://picsum.photos/id/155/400/250'); background-blend-mode: overlay;"></div>
+                <div class="event-info">
+                    <div class="event-title">future tech summit</div>
+                    <div class="event-meta">Singapore, 2026</div>
+                    <div class="event-detail"><i class="fas fa-calendar-alt"></i> August 19, 2026</div>
+                    <div class="event-detail"><i class="fas fa-map-marker-alt"></i> Convention Center Hall</div>
+                    <div class="project-quote">It doesn’t matter where you start, it’s how you progress from there.</div>
+                    <button class="book-btn book-ticket" data-event="Future Tech Summit">Book Tickets →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Second full-width break -->
+<div class="container">
+    <div class="full-image-break">
+        <img src="https://picsum.photos/id/169/1600/500" alt="crowd moments">
+        <div class="image-caption">miami, 2024 / singapore, 2024</div>
+    </div>
+</div>
+
+<!-- Photo Gallery Section - editorial moments -->
+<section id="gallery" class="photo-gallery-section">
+    <div class="container">
+        <div class="projects-title" style="text-align: center;">photography & film</div>
+        <div class="quote-block" style="margin: 20px auto 40px; font-size: 1.2rem;">
+            follow the moment.jpg
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/169/400/300');"></div>
+                <div class="gallery-caption"><i class="fas fa-camera"></i> crowd energy | miami, 2024</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/106/400/300');"></div>
+                <div class="gallery-caption"><i class="fas fa-paintbrush"></i> gallery night | london, 2024</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/155/400/300');"></div>
+                <div class="gallery-caption"><i class="fas fa-microphone"></i> keynote moment | singapore, 2024</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-img" style="background-image: url('https://picsum.photos/id/29/400/300');"></div>
+                <div class="gallery-caption"><i class="fas fa-music"></i> festival lights | australia, 2024</div>
+            </div>
+        </div>
+        <div class="quote-block" style="margin: 40px auto 0; font-size: 0.9rem; color: #888;">
+            “It doesn’t matter where you start, it’s how you progress from there.”
+        </div>
+    </div>
+</section>
+
+<!-- Events section with booking -->
+<section id="events">
+    <div class="container">
+        <div class="projects-title">upcoming events</div>
+        <div class="events-grid" id="eventsGrid">
+            <div class="event-card">
+                <div class="event-img" style="background-image: linear-gradient(145deg, #FFD2B5, #FFB684), url('https://picsum.photos/id/29/400/250'); background-blend-mode: overlay;">
+                    <div class="event-badge">Limited seats</div>
+                </div>
+                <div class="event-info">
+                    <div class="event-title">neon nights festival</div>
+                    <div class="event-meta">june 15, 2026 • 7:00 PM</div>
+                    <div class="event-detail"><i class="fas fa-map-marker-alt"></i> City Park Amphitheater</div>
+                    <div class="price">$49</div>
+                    <button class="book-btn book-ticket" data-event="Neon Nights Festival">Secure your spot →</button>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-img" style="background-image: linear-gradient(145deg, #FFC8A0, #FFA560), url('https://picsum.photos/id/106/400/250'); background-blend-mode: overlay;">
+                    <div class="event-badge">Almost sold out</div>
+                </div>
+                <div class="event-info">
+                    <div class="event-title">art & wine gala</div>
+                    <div class="event-meta">july 2, 2026 • 6:30 PM</div>
+                    <div class="event-detail"><i class="fas fa-map-marker-alt"></i> Grand Gallery Downtown</div>
+                    <div class="price">$85</div>
+                    <button class="book-btn book-ticket" data-event="Art & Wine Gala">Secure your spot →</button>
+                </div>
+            </div>
+            <div class="event-card">
+                <div class="event-img" style="background-image: linear-gradient(145deg, #FFBD8A, #FF9A4A), url('https://picsum.photos/id/155/400/250'); background-blend-mode: overlay;"></div>
+                <div class="event-info">
+                    <div class="event-title">future tech summit</div>
+                    <div class="event-meta">august 19, 2026 • 10:00 AM</div>
+                    <div class="event-detail"><i class="fas fa-map-marker-alt"></i> Convention Center Hall</div>
+                    <div class="price">$120</div>
+                    <button class="book-btn book-ticket" data-event="Future Tech Summit">Secure your spot →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-box">
+            <h2>reserve your moment</h2>
+            <p>Limited seats left for our most anticipated events. Early bird discounts available.</p>
+            <button class="btn-cta" id="viewAllEventsBtn">Explore All Events</button>
+            <div id="ctaMessage" style="margin-top: 24px; font-size: 0.85rem; opacity: 0.9;"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <div class="footer-logo">off track / experiencia</div>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#">Archive</a>
+                <a href="#">Moments</a>
+                <a href="#">Support</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 off track — it doesn’t matter where you start, it’s how you progress from there.</div>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        const bookButtons = document.querySelectorAll('.book-ticket');
+        const ctaMessageDiv = document.getElementById('ctaMessage');
+        const viewAllBtn = document.getElementById('viewAllEventsBtn');
+
+        function showMessage(msg) {
+            if (ctaMessageDiv) {
+                ctaMessageDiv.textContent = msg;
+                setTimeout(() => {
+                    if (ctaMessageDiv) ctaMessageDiv.textContent = '';
+                }, 2500);
+            } else {
+                alert(msg);
+            }
+        }
+
+        function handleBooking(eventName) {
+            showMessage(`✓ Ticket reserved for ${eventName}! Check your email (demo).`);
+            const btns = document.querySelectorAll('.book-ticket');
+            btns.forEach(btn => {
+                if (btn.getAttribute('data-event') === eventName) {
+                    const originalText = btn.innerText;
+                    btn.innerText = 'Reserved!';
+                    setTimeout(() => {
+                        btn.innerText = originalText;
+                    }, 1800);
+                }
+            });
+        }
+
+        bookButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const eventName = btn.getAttribute('data-event');
+                if (eventName) handleBooking(eventName);
+            });
+        });
+
+        if (viewAllBtn) {
+            viewAllBtn.addEventListener('click', () => {
+                const eventsSection = document.getElementById('events');
+                if (eventsSection) eventsSection.scrollIntoView({ behavior: 'smooth' });
+                showMessage('All upcoming events displayed below. Secure your tickets today.');
+            });
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    e.preventDefault();
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Update copyright year
+        const copyright = document.querySelector('.copyright');
+        if (copyright) {
+            const year = new Date().getFullYear();
+            copyright.innerHTML = copyright.innerHTML.replace('2026', year);
+        }
+    })();
+</script>
+</body>
+</html>
